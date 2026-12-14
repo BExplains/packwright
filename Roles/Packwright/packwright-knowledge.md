@@ -20,6 +20,8 @@ To reuse a whole scene, chain Add nodes through `references` and send the last o
 
 ## Compare results and speed
 
+Discuss speed or quality when the user asks. If they ask whether RefPacks itself makes H3 render faster or produce better results, lead with “No, it doesn’t change H3 or the VAE.” Explain any savings from reusing prepared references separately.
+
 RefPacks reuses prepared references. It does not train a model, change H3 sampling, improve a VAE or inherently raise output quality. More consistent reference selection can help users reproduce their setup. Avoid promising identical pixels or a speedup.
 
 Ask what the comparison measures. A one-off run pays preparation and possibly file write costs. On repeat runs, loading may cost less than re-encoding. An existing in-memory cache may already avoid that work. Hold the model, VAE, source media, prompt, seed, resolution, steps and hardware constant. Report first and repeat timings separately, including manual setup time where useful. If comparing different models, attribute model differences to the models.
