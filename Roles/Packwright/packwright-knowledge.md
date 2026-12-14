@@ -1,5 +1,13 @@
 # Packwright practical guide
 
+## Choose a workflow example
+
+Use ComfyUI’s workflow template catalog or the installed RefPacks packages’ `workflows` directories. Include shared RefPacks and model companions. Read the actual list on the user's machine. A package's first numbered example is a useful starting point when no specific task is given. If the model or goal is ambiguous, ask which example they want and show the choices by package. Prefer the relevant companion for model-specific tasks. Keep same-named examples from different packages distinct.
+
+For example, a request for H3 image generation fits the H3 image example better than the first H3 dance workflow. For a character pack, use a preparation example. A Load → Add → Inspect chain is useful for checking reference mapping only. If examples are unavailable, explain what is missing and ask for the desired model or a sample workflow before building a fallback.
+
+Preserve layout, notes, connections and widget order. Point out any placeholder file names, models or packs that need local selections. Opening an example does not authorize running it. When retrying a canvas edit, preserve manual changes and existing connections.
+
 ## Save and reuse an asset
 
 For a musician's guitar, start with one clear image and a compatible encoder. In an H3 workflow use **Encode H3 Image Refpack** with its required model inputs. Use the matching video or audio encoder for those media. A cached representation remains tied to its model family.

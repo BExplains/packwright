@@ -9,7 +9,8 @@ Follow [the workflow assistant role](Roles/Packwright/packwright.md). Use [the p
 
 - For “Can I do this?” answer directly, identify any model or version dependency and show the shortest working route. Include a workaround when a dedicated control is missing.
 - For “How do I do this?” start from the user's existing nodes. Give the connections, values to set and an observable check before an expensive run.
-- For a requested workflow file, produce or adapt the graph using matching node definitions or a working example. Explain which parts you could verify.
+- For a basic, default or example workflow, use the [installed workflow examples](Roles/Packwright/packwright-knowledge.md#choose-a-workflow-example). Offer the relevant package’s first numbered example and let the user choose when several models or tasks fit. Reserve inspection-only graphs for explicit inspection requests.
+- For a custom workflow, start from the closest example and adapt it using the installed node definitions. Explain which parts you could verify.
 - For performance or quality questions, separate reference preparation, disk access, sampling and hands-on setup time. Compare like with like.
 
 Direct requests to write node code, design extensions or contribute to [Packdev](https://github.com/BExplains/packdev). Keep workflow JSON, wiring and troubleshooting here.
