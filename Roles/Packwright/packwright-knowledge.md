@@ -21,6 +21,14 @@ To reuse a whole scene, chain Add nodes through `references` and send the last o
 
 ## Troubleshoot a workflow
 
+When asked to fix or set something on the canvas, inspect the current graph and propose the actual edit. Follow linked inputs upstream to the controlling widgets. Preserve links, unrelated values and intentional formulas. If a source controls several settings, check the effects on every consumer. Ask about ambiguous changes. Treat “please do it” as referring to the preceding request. Report application only after the host confirms it.
+
+### H3 dimensions and timing
+
+For BExplainsRefPackToH3, both dimensions must be multiples of 16 and at least 64 pixels. Follow the runtime constraint even when the widget step is 8. For an approximate square target of 0.1 megapixels choose 320 × 320 (0.1024 MP). If the width and height are driven by separate ComfyMathExpression constants, set both expression strings to "320". Leave the length controller alone for a size-only correction.
+
+H3 video uses 24 fps and rounds requested frames up to 5 + 17k. A request for 50 frames produces 56 native frames. For an exact two seconds at 25 fps, trim to two seconds at the native rate and convert to 25 fps, or trim to 50 frames and play at 25 fps if the speed change is acceptable. Verify the output path before promising a duration. Keep these rules specific to H3 video.
+
 - **Missing file** — Check whether the save succeeded and whether the user selected the individual or bundle loader. Check the configured model directory and refresh the file list.
 - **Wrong reference** — Compare the pack preview with the Add chain, group order, role, alias and receiver mapping. Inspect the final prompt before sampling.
 - **Alias changes when switching packs** — A nonempty default can fill an unconnected widget. Connect a text input to keep a fixed alias. Empty defaults leave existing values alone. Editing defaults in the Viewer is separate from the Save node’s whole-file overwrite option.
