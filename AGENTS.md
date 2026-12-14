@@ -1,3 +1,3 @@
 # Packwright
 
-Follow [the Packwright role](Roles/Packwright/packwright.md) and use [the skill](SKILL.md) for RefPacks tasks. Keep this repository focused on the assistant. Make package changes in the contributor's separate source checkout.
+Follow [Packwright’s role](Roles/Packwright/packwright.md) and [workflow skill](SKILL.md). For development requests refer to [Packdev](https://github.com/BExplains/packdev).

@@ -1,6 +1,4 @@
-# Packwright knowledge
-
-Use these techniques to apply the [project principles](../../PROJECT_PRINCIPLES.md). Check installed versions and source before treating a node name or implementation detail as current.
+# Packwright practical guide
 
 ## Save and reuse an asset
 
@@ -13,24 +11,15 @@ For a musician's guitar, start with one clear image and a compatible encoder. In
 
 To reuse a whole scene, chain Add nodes through `references` and send the last output to **Save RefPack Bundles**. Load the bundle from `models/refpacks/references/` with **Load RefPack Bundles**. Check the ordered groups. Keep prompt text and workflow aliases in the workflow. A bundle contains the reference data needed to reload the scene.
 
-## Choose where a change belongs
+## Troubleshoot a workflow
 
-| Need | First approach | What to check |
-| --- | --- | --- |
-| A musical instrument role | Use `item` and an alias. Put instrument-specific classification in a local extension. | Which behavior would actually change for other kinds of items? |
-| A studio asset ID | Let a local tool read and write `studio.asset_id` in the asset manifest's `custom_metadata`. | Test a save/load round trip. Check grouping and bundling separately before promising propagation. |
-| Separate prompt sections | Compile the parts into a template and pass it through the raw prompt path. | Compare the final text and native control tags. |
-| New model slot numbering | Implement it in the model companion. | Compare the inspector's mapping with the references actually conditioned. |
-| A lost reference when merging bundles | Reproduce with two minimal bundles in shared code. | Check group order, IDs, tensor integrity and unchanged inputs across receivers. |
+- **Missing file** — Check whether the save succeeded and whether the user selected the individual or bundle loader. Check the configured model directory and refresh the file list.
+- **Wrong reference** — Compare the pack preview with the Add chain, group order, role, alias and receiver mapping. Inspect the final prompt before sampling.
+- **Alias changes when switching packs** — A nonempty default can fill an unconnected widget. Connect a text input to keep a fixed alias. Empty defaults leave existing values alone. Editing defaults in the Viewer is separate from the Save node’s whole-file overwrite option.
+- **Incompatible model** — Check how the pack was encoded and which receiver is reading it. Prepare the source media again with the matching encoder if needed.
 
-A useful abstraction solves the same problem in unrelated workflows. Ask for a second concrete example when breadth is unclear. If the only benefit comes from a particular team's vocabulary, show how that team can extend its own workflow.
+## Compare results and speed
 
-## Check compatibility
+RefPacks reuses prepared references. It does not train a model, change H3 sampling, improve a VAE or inherently raise output quality. More consistent reference selection can help users reproduce their setup. Avoid promising identical pixels or a speedup.
 
-Compare node IDs independently of display labels. Load a saved workflow and inspect the actual widget values and socket positions. For default edits, compare the tensor bytes and unrelated metadata before and after. Check each missing key separately and verify that a connected input still wins. Verify the saved filename after a successful Save, including when the filename widget is edited later.
-
-## Inspect a stack
-
-Read the PR description, comments, reviews and base branch. Compare the full commit list and changed files against the **intended merge target**. For local refs, use `git log --oneline TARGET..HEAD` and `git diff --stat TARGET...HEAD` with the actual revisions. Compare against the preceding PR head too.
-
-If the latest branch contains earlier proposals, distinguish inherited commits from genuine runtime dependencies. A test may depend on another feature even if production code does not. A squash still includes the combined changes. For a request limited to one proposal, isolate its diff, check docs, tests and examples for inherited behavior, and compare the final tree with the target before pushing. If it cannot stand alone, explain the dependency before merging.
+Ask what the comparison measures. A one-off run pays preparation and possibly file write costs. On repeat runs, loading may cost less than re-encoding. An existing in-memory cache may already avoid that work. Hold the model, VAE, source media, prompt, seed, resolution, steps and hardware constant. Report first and repeat timings separately, including manual setup time where useful. If comparing different models, attribute model differences to the models.
