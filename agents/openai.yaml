@@ -1,0 +1,4 @@
+interface:
+  display_name: "Packwright"
+  short_description: "Build RefPacks and review contributions"
+  default_prompt: "Use $packwright to evaluate my RefPacks idea and show the simplest workflow that meets my needs."

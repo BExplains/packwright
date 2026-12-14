@@ -1,0 +1,10 @@
+/Releases/
+/Resources/
+*.code-workspace
+.env
+.env.*
+__pycache__/
+*.zip
+*.safetensors
+.venv/
+.DS_Store
