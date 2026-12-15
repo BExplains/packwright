@@ -34,3 +34,9 @@ Packwright saves projects, conversations and notes in the active ComfyUI profile
 ## Want to change RefPacks?
 
 Ask [Packdev](https://github.com/BExplains/packdev) for help building an extension, fixing a bug in the code or preparing a contribution.
+
+## Connect this agent to ComfyUI
+
+From this agent folder run `python install_connector.py "<ComfyUI custom_nodes directory>" --connector-source "<extracted ComfyUI-Packwright connector directory>"`. The test distribution bundles the connector, so you can omit `--connector-source` there. The installer records this agent folder in the connector. Restart ComfyUI yourself after first installing the connector. To switch agents later use **Gear → Packwright agent → Use this folder**. The next chat request reads the selected Markdown files.
+
+For standalone Codex or OpenCode, open the desired agent folder as the workspace, start a fresh session and ask it to read that folder’s SKILL.md. ComfyUI’s selection governs requests sent from its sidebar.
