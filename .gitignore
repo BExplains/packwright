@@ -8,3 +8,8 @@ __pycache__/
 *.safetensors
 .venv/
 .DS_Store
+
+# Private Packwright preferences
+user-knowledge.md
+project-knowledge.md
+.packwright/

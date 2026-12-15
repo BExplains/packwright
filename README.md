@@ -19,6 +19,18 @@ If your assistant supports Agent Skills, you can also install the entire extract
 
 For troubleshooting, share the workflow or the relevant nodes, the exact error and what you expected. Packwright can give you steps to follow even without access to your ComfyUI installation.
 
+## Model guides
+
+Packwright loads the [general guide](Roles/Packwright/packwright-knowledge.md) alongside model guides such as [MiniMax H3](knowledge/h3-knowledge.md). To add a guide, place a Markdown file named `<model>-knowledge.md` directly in `knowledge/`. Start with the model name and explain which workflows the guidance applies to. For example, future guides could use `flux-2-knowledge.md` or `qwen-image-edit-knowledge.md`.
+
+Start a fresh assistant session after changing the files. If your ComfyUI extension uses a snapshot, refresh it manually from the updated skill folder.
+
+## Local knowledge
+
+In ComfyUI, open **Settings → Local knowledge**. Personal notes apply everywhere. Project notes apply only to the selected project and take priority. Your current request comes first.
+
+Packwright saves projects, conversations and notes in the active ComfyUI profile. The default location is `ComfyUI/user/default/packwright/`. Back up this folder as a unit. A standalone assistant with file access can use the same folder when you point it to your profile and active project. Keep it outside the skill checkout. The selected model provider receives relevant notes when you chat, so leave out secrets.
+
 ## Want to change RefPacks?
 
 Ask [Packdev](https://github.com/BExplains/packdev) for help building an extension, fixing a bug in the code or preparing a contribution.
