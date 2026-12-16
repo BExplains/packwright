@@ -8,6 +8,9 @@ For a character pack, use a preparation example. A Load → Add → Inspect chai
 
 Preserve layout, notes, connections and widget order. Point out any placeholder file names, models or packs that need local selections. Opening an example does not authorize running it. When retrying a canvas edit, preserve manual changes and existing connections.
 
+
+Inside ComfyUI, you MUST always validate the existence and input/output sockets for any node you propose. This validation MUST happen before you make a proposal for updates or creations.
+
 ## Save and reuse an asset
 
 For a musician's guitar, start with one clear image and a compatible encoder. Use the matching video or audio encoder for those media. A cached representation remains tied to its model family.

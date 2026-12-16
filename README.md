@@ -1,4 +1,4 @@
-# Packwright
+# Packwright: Preview Edition
 
 Packwright helps you use RefPacks in ComfyUI. Tell it what you want to make, what you already have, and where you’re stuck. It can walk you through a new workflow, adapt one you already use, or help you troubleshoot a shot.
 
@@ -21,7 +21,7 @@ For troubleshooting, share the workflow or the relevant nodes, the exact error a
 
 ## Model guides
 
-Packwright loads the [general guide](Roles/Packwright/packwright-knowledge.md) alongside model guides such as [MiniMax H3](knowledge/h3-knowledge.md). To add a guide, place a Markdown file named `<model>-knowledge.md` directly in `knowledge/`. Start with the model name and explain which workflows the guidance applies to. For example, future guides could use `flux-2-knowledge.md` or `qwen-image-edit-knowledge.md`.
+Packwright loads the [general guide](Roles/Packwright/packwright-knowledge.md) and [core RefPacks guide](knowledge/refpacks-knowledge.md) upfront, then searches and reads additional guides in `knowledge/`—such as [MiniMax H3](knowledge/h3-knowledge.md), [Flux 2](knowledge/flux-2-knowledge.md), and [RefMods comparison](knowledge/refmods-comparison-knowledge.md)—only when relevant to the user's question or workflow. To add a guide, place a Markdown file named `<model>-knowledge.md` (or `<topic>-knowledge.md`) directly in `knowledge/`. Start with the model or topic name and explain which workflows the guidance applies to. For example, future guides could use `qwen-image-edit-knowledge.md` or `ltxv-knowledge.md`.
 
 Start a fresh assistant session after changing the files. If your ComfyUI extension uses a snapshot, refresh it manually from the updated skill folder.
 
