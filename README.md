@@ -1,5 +1,10 @@
 # Packwright: Preview Edition
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/packwright-bexplains-color-dark.svg">
+  <img src="assets/packwright-bexplains-color-light.svg" alt="Packwright by BExplains" width="365">
+</picture>
+
 Packwright helps you use RefPacks in ComfyUI. Tell it what you want to make, what you already have, and where you’re stuck. It can walk you through a new workflow, adapt one you already use, or help you troubleshoot a shot.
 
 ## Try it
