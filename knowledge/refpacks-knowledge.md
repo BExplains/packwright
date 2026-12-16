@@ -20,6 +20,15 @@ RefPacks uses a two-package architecture:
 
 Install **both** packages via ComfyUI Desktop Extensions, ComfyUI Manager (e.g., on RunPod), or manual `git clone` from GitHub. Demo workflows (`01` for using packs, `02` for creating packs) are included in each package's `workflows` directory under `custom_nodes`.
 
+These are well-known Comfy Registry packages. Use the IDs for `install_node`; the display names are for searching in Manager:
+
+| Package | Registry ID | Display name | Source repository |
+| --- | --- | --- | --- |
+| Core RefPacks | `bexplains-refpacks` | BExplains RefPacks | `BExplains/ComfyUI-RefPacks` |
+| MiniMax H3 companion | `bexplains-h3-refpacks` | MiniMax H3 RefPacks (BExplains) | `BExplains/ComfyUI-MiniMax-H3-RefPacks` |
+
+Install core before H3. Registry search can be sensitive to wording and word order: if a narrow title search such as “BExplains H3 RefPacks” returns nothing, search `bexplains` to list available packs, then match the intended package by its display name and Registry ID. `H3 RefPacks` is another useful search. A broad search can include other BExplains packs; install only what the user requested. Verify current availability and version in the live Registry rather than treating this list as a release-status guarantee.
+
 - **Refresh file lists:** Newly saved packs do not appear in **Load RefPack** dropdowns automatically; press `R` in ComfyUI to refresh.
 - **After installing or updating:** Perform a **full ComfyUI restart** (not just a browser reload). If new features (such as aliases in v1.3 or the Viewer in v1.4) do not appear, the registry cache may be stale or awaiting review—select the explicit version number in Manager, uninstall and reinstall, or update directly from GitHub.
 - **Open source & scope:** RefPacks is MIT-licensed and built/tested for ComfyUI only (not WanGP, Tela, or other frontends).

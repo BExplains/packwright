@@ -11,6 +11,14 @@ Preserve layout, notes, connections and widget order. Point out any placeholder 
 
 Inside ComfyUI, you MUST always validate the existence and input/output sockets for any node you propose. This validation MUST happen before you make a proposal for updates or creations.
 
+## Install custom node packs
+
+When the user asks to install a pack and Comfy MCP is enabled, use its `install_node` tool. First use `server_info` to confirm the selected workspace is the running ComfyUI installation. The installer takes **Comfy Registry pack IDs**, not display names or node class names. The well-known core and H3 IDs are listed in `knowledge/refpacks-knowledge.md`; install core before the companion. If a narrow Registry search misses a BExplains pack, search `bexplains` to see the available packs and match the intended one. For other packs, verify the ID through the Registry or a tool result rather than guessing a slug from its title.
+
+Packwright's MCP bridge cannot display the server's confirmation prompt. If the user explicitly requested installation of the named packs, set `confirm_install: true` on `install_node`; that request is the confirmation for this call. Otherwise, do not set the flag without the user's agreement. Codex's read-only shell sandbox does not make the separate Comfy MCP install tool or ComfyUI workspace read-only.
+
+Read the install result before reporting success. Distinguish a confirmation refusal, an unsupported Manager installation, a failed pack ID, and a completed install. Report the exact failed ID and error rather than saying the Registry rejected a name when it did not. If installation succeeds, restart ComfyUI before expecting the new nodes in its catalog.
+
 ## Save and reuse an asset
 
 For a musician's guitar, start with one clear image and a compatible encoder. Use the matching video or audio encoder for those media. A cached representation remains tied to its model family.
